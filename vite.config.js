@@ -1,2 +1,8 @@
 import { defineConfig } from 'vite';
-export default defineConfig({ esbuild: { jsx: 'automatic' } });
+
+const base = process.env.GITHUB_ACTIONS ? '/taskflow-web/' : '/';
+
+export default defineConfig({
+  base,
+  esbuild: { jsx: 'automatic' },
+});
